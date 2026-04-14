@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XV Años — Liliana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- SVG filtros compartidos (invisible) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden">
+    <defs>
+      <filter id="wc-blur-lg" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="4" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="16"/>
+      </filter>
+      <filter id="wc-blur-md" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.022" numOctaves="3" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="10"/>
+      </filter>
+      <filter id="wc-blur-sm" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.030" numOctaves="3" seed="15" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="6"/>
+      </filter>
+      <filter id="gold-glow">
+        <feGaussianBlur stdDeviation="1.5"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ════════════ PANTALLA 1 — SOBRE ════════════ -->
+  <div class="screen" id="screen-envelope">
+
+    <!-- Fondo acuarela -->
+    <svg class="wc-bg" viewBox="0 0 500 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- esquina superior izquierda -->
+      <ellipse filter="url(#wc-blur-lg)" cx="90"  cy="110" rx="210" ry="170" fill="#7a9178" opacity="0.36"/>
+      <ellipse filter="url(#wc-blur-lg)" cx="150" cy="85"  rx="165" ry="125" fill="#5c7a5a" opacity="0.26"/>
+      <ellipse filter="url(#wc-blur-md)" cx="55"  cy="150" rx="135" ry="105" fill="#8faa8d" opacity="0.20"/>
+      <path filter="url(#wc-blur-lg)"
+        d="M-40,0 Q70,28 150,8 Q230,-14 290,58 Q330,112 248,144 Q165,172 82,152 Q22,136 -12,78 Z"
+        fill="#6b8c69" opacity="0.28"/>
+      <ellipse filter="url(#wc-blur-md)" cx="330" cy="55"  rx="105" ry="62"  fill="#7a9178" opacity="0.13"/>
+      <!-- esquina inferior derecha -->
+      <ellipse filter="url(#wc-blur-lg)" cx="420" cy="800" rx="210" ry="170" fill="#7a9178" opacity="0.36"/>
+      <ellipse filter="url(#wc-blur-lg)" cx="370" cy="825" rx="165" ry="125" fill="#5c7a5a" opacity="0.26"/>
+      <ellipse filter="url(#wc-blur-md)" cx="455" cy="785" rx="125" ry="105" fill="#8faa8d" opacity="0.20"/>
+      <path filter="url(#wc-blur-lg)"
+        d="M540,900 Q448,868 365,892 Q282,916 222,842 Q182,790 262,760 Q345,728 425,748 Q485,762 515,822 Z"
+        fill="#6b8c69" opacity="0.28"/>
+      <ellipse filter="url(#wc-blur-md)" cx="185" cy="855" rx="105" ry="62"  fill="#7a9178" opacity="0.13"/>
+      <!-- manchas sutiles medias -->
+      <ellipse filter="url(#wc-blur-sm)" cx="390" cy="210" rx="55" ry="38" fill="#7a9178" opacity="0.09"/>
+      <ellipse filter="url(#wc-blur-sm)" cx="105" cy="710" rx="65" ry="45" fill="#7a9178" opacity="0.09"/>
+      <!-- oro superior izquierdo -->
+      <g filter="url(#gold-glow)" opacity="0.80">
+        <circle cx="98"  cy="52"  r="2.4" fill="#c9a96e"/><circle cx="172" cy="32"  r="1.6" fill="#e8d5a3"/>
+        <circle cx="215" cy="68"  r="2.0" fill="#c9a96e"/><circle cx="52"  cy="92"  r="1.4" fill="#d4b87a"/>
+        <circle cx="135" cy="20"  r="2.7" fill="#c9a96e"/><circle cx="258" cy="42"  r="1.3" fill="#e8d5a3"/>
+        <circle cx="182" cy="118" r="1.7" fill="#c9a96e"/><circle cx="78"  cy="172" r="1.5" fill="#d4b87a"/>
+        <circle cx="325" cy="88"  r="1.2" fill="#c9a96e"/><circle cx="148" cy="148" r="2.0" fill="#e8d5a3"/>
+        <circle cx="235" cy="28"  r="1.1" fill="#c9a96e"/><circle cx="295" cy="118" r="1.4" fill="#d4b87a"/>
+        <circle cx="42"  cy="202" r="1.6" fill="#c9a96e"/><circle cx="112" cy="208" r="1.2" fill="#e8d5a3"/>
+        <circle cx="165" cy="55"  r="1.0" fill="#c9a96e"/><circle cx="58"  cy="130" r="1.8" fill="#e8d5a3"/>
+      </g>
+      <!-- oro inferior derecho -->
+      <g filter="url(#gold-glow)" opacity="0.80">
+        <circle cx="408" cy="742" r="2.4" fill="#c9a96e"/><circle cx="332" cy="762" r="1.6" fill="#e8d5a3"/>
+        <circle cx="292" cy="828" r="2.0" fill="#c9a96e"/><circle cx="448" cy="808" r="1.4" fill="#d4b87a"/>
+        <circle cx="372" cy="876" r="2.7" fill="#c9a96e"/><circle cx="248" cy="852" r="1.3" fill="#e8d5a3"/>
+        <circle cx="322" cy="782" r="1.7" fill="#c9a96e"/><circle cx="428" cy="858" r="1.5" fill="#d4b87a"/>
+        <circle cx="182" cy="818" r="1.2" fill="#c9a96e"/><circle cx="358" cy="738" r="2.0" fill="#e8d5a3"/>
+        <circle cx="272" cy="898" r="1.1" fill="#c9a96e"/><circle cx="212" cy="778" r="1.4" fill="#d4b87a"/>
+        <circle cx="462" cy="728" r="1.6" fill="#c9a96e"/><circle cx="392" cy="902" r="1.2" fill="#e8d5a3"/>
+        <circle cx="345" cy="808" r="1.8" fill="#c9a96e"/><circle cx="468" cy="862" r="1.0" fill="#e8d5a3"/>
+      </g>
+    </svg>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="env-top reveal-down">
+      <p class="env-pre">Una invitación especial para ti</p>
+    </div>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-body">
+          <div class="env-diagonal env-diagonal--left"></div>
+          <div class="env-diagonal env-diagonal--right"></div>
+        </div>
+        <div class="env-front-flap"></div>
+        <div class="env-flap" id="envFlap"><div class="env-flap-inner"></div></div>
+        <div class="env-seal" id="envSeal">
+          <div class="seal-ring"></div>
+          <div class="seal-inner">
+            <div class="seal-monogram">L</div>
+            <div class="seal-text">XV · AÑOS</div>
+          </div>
+          <div class="seal-sparkle s1"></div>
+          <div class="seal-sparkle s2"></div>
+          <div class="seal-sparkle s3"></div>
+          <div class="seal-sparkle s4"></div>
+        </div>
+        <div class="env-letter" id="envLetter">
+          <div class="letter-content">
+            <span class="letter-initial">L</span>
+            <span class="letter-line"></span>
+            <span class="letter-line short"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="env-bottom reveal-up" id="envBottom">
+      <p class="env-hint" id="envHint">
+        <span class="hint-icon">✦</span>
+        Toca el sello para abrir tu invitación
+        <span class="hint-icon">✦</span>
+      </p>
+    </div>
+
+  </div><!-- /screen-envelope -->
+
+
+  <!-- ════════════ PANTALLA 2 — INVITACIÓN ════════════ -->
+  <div class="screen hidden" id="screen-invitation">
+
+   
+
+    <!-- HERO -->
+    <div class="hero">
+      <svg class="wc-bg" viewBox="0 0 500 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-lg)" cx="90"  cy="110" rx="210" ry="170" fill="#7a9178" opacity="0.30"/>
+        <ellipse filter="url(#wc-blur-lg)" cx="150" cy="85"  rx="165" ry="125" fill="#5c7a5a" opacity="0.22"/>
+        <ellipse filter="url(#wc-blur-md)" cx="55"  cy="150" rx="135" ry="105" fill="#8faa8d" opacity="0.16"/>
+        <path filter="url(#wc-blur-lg)"
+          d="M-40,0 Q70,28 150,8 Q230,-14 290,58 Q330,112 248,144 Q165,172 82,152 Q22,136 -12,78 Z"
+          fill="#6b8c69" opacity="0.24"/>
+        <ellipse filter="url(#wc-blur-lg)" cx="420" cy="800" rx="210" ry="170" fill="#7a9178" opacity="0.30"/>
+        <ellipse filter="url(#wc-blur-lg)" cx="370" cy="825" rx="165" ry="125" fill="#5c7a5a" opacity="0.22"/>
+        <path filter="url(#wc-blur-lg)"
+          d="M540,900 Q448,868 365,892 Q282,916 222,842 Q182,790 262,760 Q345,728 425,748 Q485,762 515,822 Z"
+          fill="#6b8c69" opacity="0.24"/>
+        <g filter="url(#gold-glow)" opacity="0.72">
+          <circle cx="98"  cy="52"  r="2.4" fill="#c9a96e"/><circle cx="172" cy="32"  r="1.6" fill="#e8d5a3"/>
+          <circle cx="215" cy="68"  r="2.0" fill="#c9a96e"/><circle cx="135" cy="20"  r="2.7" fill="#c9a96e"/>
+          <circle cx="258" cy="42"  r="1.3" fill="#e8d5a3"/><circle cx="78"  cy="172" r="1.5" fill="#d4b87a"/>
+          <circle cx="408" cy="742" r="2.4" fill="#c9a96e"/><circle cx="332" cy="762" r="1.6" fill="#e8d5a3"/>
+          <circle cx="372" cy="876" r="2.7" fill="#c9a96e"/><circle cx="248" cy="852" r="1.3" fill="#e8d5a3"/>
+          <circle cx="428" cy="858" r="1.5" fill="#d4b87a"/><circle cx="462" cy="728" r="1.6" fill="#c9a96e"/>
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <p class="pre-title">Con alegría te invitamos a celebrar los</p>
+        <h1 class="name">Liliana</h1>
+        <p class="xv-label">XV &nbsp;·&nbsp; Años</p>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-diamond"></div>
+          <div class="divider-line"></div>
+        </div>
+        <div class="date-block">
+          <div class="date-main">Sábado 18 · Julio · 2026</div>
+          <div class="date-sub">7:00 PM &nbsp;·&nbsp; Tlaxcala</div>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span>Descubre más</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+
+    <!-- MENSAJE -->
+    <section class="inv-section wc-section reveal">
+      <svg class="wc-accent wc-accent--tl" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="20" cy="20" rx="110" ry="90" fill="#7a9178" opacity="0.14"/>
+        <g filter="url(#gold-glow)" opacity="0.7">
+          <circle cx="45" cy="18" r="1.8" fill="#c9a96e"/><circle cx="80" cy="42" r="1.4" fill="#e8d5a3"/><circle cx="18" cy="62" r="2.0" fill="#c9a96e"/>
+        </g>
+      </svg>
+      <svg class="wc-accent wc-accent--br" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="160" cy="160" rx="110" ry="90" fill="#7a9178" opacity="0.14"/>
+        <g filter="url(#gold-glow)" opacity="0.7">
+          <circle cx="135" cy="162" r="1.8" fill="#c9a96e"/><circle cx="100" cy="138" r="1.4" fill="#e8d5a3"/><circle cx="162" cy="118" r="2.0" fill="#c9a96e"/>
+        </g>
+      </svg>
+      <p class="section-label">Un momento especial</p>
+      <h2 class="section-title">Una noche<br>para recordar</h2>
+      <p class="section-text">
+        Quince años de vida, de sueños y de amor se celebran con quienes más queremos.
+        Tu presencia hará esta noche completamente mágica.
+        Acompáñanos a festejar a Liliana en su gran momento.
+      </p>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-section">
+      <div class="countdown-inner">
+        <p class="section-label" style="color:var(--sage-light)">La fiesta comienza en</p>
+        <h2 class="section-title countdown-title">Cuenta regresiva</h2>
+        <div class="countdown-grid">
+          <div class="countdown-item"><span class="countdown-num" id="cd-days">--</span><span class="countdown-label">Días</span></div>
+          <div class="countdown-sep">·</div>
+          <div class="countdown-item"><span class="countdown-num" id="cd-hours">--</span><span class="countdown-label">Horas</span></div>
+          <div class="countdown-sep">·</div>
+          <div class="countdown-item"><span class="countdown-num" id="cd-mins">--</span><span class="countdown-label">Minutos</span></div>
+          <div class="countdown-sep">·</div>
+          <div class="countdown-item"><span class="countdown-num" id="cd-secs">--</span><span class="countdown-label">Segundos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETALLES -->
+    <section class="inv-section wc-section reveal" style="padding-bottom:0">
+      <svg class="wc-accent wc-accent--tr" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="160" cy="20" rx="110" ry="90" fill="#7a9178" opacity="0.13"/>
+        <g filter="url(#gold-glow)" opacity="0.65">
+          <circle cx="135" cy="18" r="1.8" fill="#c9a96e"/><circle cx="100" cy="42" r="1.4" fill="#e8d5a3"/><circle cx="162" cy="62" r="2.0" fill="#c9a96e"/>
+        </g>
+      </svg>
+      <p class="section-label">Detalles del evento</p>
+      <h2 class="section-title">El gran día</h2>
+    </section>
+    <div class="details-wrap reveal">
+      <div class="details-grid">
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 12h24M11 2v6M21 2v6"/></svg>
+          <span class="detail-card-title">Fecha</span><span class="detail-card-value">Sábado<br>18 de julio, 2026</span>
+        </div>
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l5 3"/></svg>
+          <span class="detail-card-title">Hora</span><span class="detail-card-value">7:00 PM</span>
+        </div>
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3C11 3 7 7.1 7 12.2c0 7.2 9 16.8 9 16.8s9-9.6 9-16.8C25 7.1 21 3 16 3z"/><circle cx="16" cy="12" r="3"/></svg>
+          <span class="detail-card-title">Lugar</span><span class="detail-card-value">Tlaxcala,<br>Tlaxcala</span>
+        </div>
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/><circle cx="16" cy="10" r="4"/><path d="M4 28c0-2.2 5.4-4 12-4s12 1.8 12 4"/></svg>
+          <span class="detail-card-title">Dress code</span><span class="detail-card-value">Formal<br>colores pasteles</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="map-section wc-section">
+      <svg class="wc-accent wc-accent--bl" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="20" cy="160" rx="110" ry="90" fill="#7a9178" opacity="0.13"/>
+        <g filter="url(#gold-glow)" opacity="0.65">
+          <circle cx="45" cy="162" r="1.8" fill="#c9a96e"/><circle cx="80" cy="138" r="1.4" fill="#e8d5a3"/><circle cx="18" cy="118" r="2.0" fill="#c9a96e"/>
+        </g>
+      </svg>
+      <div class="inv-section reveal" style="padding-bottom:32px">
+        <p class="section-label">Ubicación</p>
+        <h2 class="section-title">Cómo llegar</h2>
+        <p class="section-text">El festejo se llevará a cabo en Tlaxcala. Actualiza la dirección exacta del salón en el código del mapa.</p>
+      </div>
+      <iframe class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60618.16!2d-98.2375!3d19.3139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfb0f1e2b06e05%3A0xc12f10b5f0c6e9e4!2sTlaxcala%2C%20Tlax.!5e0!3m2!1ses!2smx!4v1"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación del evento en Tlaxcala">
+      </iframe>
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp-section wc-section">
+      <svg class="wc-accent wc-accent--tl" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="25" cy="25" rx="140" ry="115" fill="#7a9178" opacity="0.16"/>
+        <g filter="url(#gold-glow)" opacity="0.75">
+          <circle cx="50"  cy="22"  r="2.2" fill="#c9a96e"/><circle cx="95"  cy="48"  r="1.6" fill="#e8d5a3"/>
+          <circle cx="22"  cy="72"  r="2.0" fill="#c9a96e"/><circle cx="130" cy="32"  r="1.3" fill="#d4b87a"/>
+          <circle cx="68"  cy="85"  r="1.4" fill="#c9a96e"/><circle cx="165" cy="55"  r="1.0" fill="#e8d5a3"/>
+        </g>
+      </svg>
+      <svg class="wc-accent wc-accent--br" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="195" cy="195" rx="140" ry="115" fill="#7a9178" opacity="0.16"/>
+        <g filter="url(#gold-glow)" opacity="0.75">
+          <circle cx="170" cy="198" r="2.2" fill="#c9a96e"/><circle cx="125" cy="172" r="1.6" fill="#e8d5a3"/>
+          <circle cx="198" cy="148" r="2.0" fill="#c9a96e"/><circle cx="90"  cy="188" r="1.3" fill="#d4b87a"/>
+          <circle cx="152" cy="135" r="1.4" fill="#c9a96e"/><circle cx="55"  cy="165" r="1.0" fill="#e8d5a3"/>
+        </g>
+      </svg>
+
+      <div class="rsvp-inner">
+        <p class="section-label">Confirmación de asistencia</p>
+        <h2 class="section-title">¿Nos acompañas?</h2>
+        <p class="section-text" style="margin:0 auto 40px">Por favor confirma tu asistencia antes del <strong>30 de junio de 2026</strong> para poder preparar todo con amor.</p>
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="form-row">
+            <div class="field"><label>Nombre completo</label><input type="text" placeholder="Tu nombre" required></div>
+            <div class="field"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+52 000 000 0000"></div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>¿Asistirás?</label>
+              <select required>
+                <option value="" disabled selected>Selecciona</option>
+                <option value="si">Sí, ahí estaré 🎉</option>
+                <option value="no">No podré asistir</option>
+                <option value="quiza">Quizás, te aviso</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Número de personas</label>
+              <select>
+                <option value="1">Solo yo (1)</option>
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Mensaje para Liliana (opcional)</label><textarea placeholder="Escribe un mensaje especial…"></textarea></div>
+          <button type="submit" class="btn-rsvp">Confirmar asistencia</button>
+        </form>
+        <div class="rsvp-success" id="rsvpSuccess">
+          <div class="success-icon">🌿</div>
+          <p>¡Gracias! Tu confirmación fue recibida.<br>¡Nos vemos en la fiesta!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <!-- acuarela en footer -->
+      <svg class="wc-footer-accent" viewBox="0 0 500 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <ellipse filter="url(#wc-blur-md)" cx="60"  cy="60" rx="130" ry="80" fill="#7a9178" opacity="0.18"/>
+        <ellipse filter="url(#wc-blur-md)" cx="440" cy="60" rx="130" ry="80" fill="#7a9178" opacity="0.18"/>
+        <g filter="url(#gold-glow)" opacity="0.6">
+          <circle cx="38"  cy="28"  r="1.8" fill="#c9a96e"/><circle cx="75"  cy="18"  r="1.4" fill="#e8d5a3"/>
+          <circle cx="462" cy="28"  r="1.8" fill="#c9a96e"/><circle cx="425" cy="18"  r="1.4" fill="#e8d5a3"/>
+        </g>
+      </svg>
+      <div class="footer-name">Liliana</div>
+      <p class="footer-sub">XV Años · 18 de julio 2026 · Tlaxcala</p>
+    </footer>
+
+  </div><!-- /screen-invitation -->
+
+  <script src="script.js"></script>
+</body>
+</html>

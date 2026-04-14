@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Pop Warriors - Invitación Oficial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        <section class="page active" id="p1">
+            <h2 class="subtitle">WORLD TOUR</h2>
+            <h1 class="main-title">GUERRERAS<br><span>K-POP</span></h1>
+            <div class="logo-circle">🎤</div>
+            <button class="next-btn" onclick="nextPage(2)">ENTRAR AL SHOW</button>
+        </section>
+
+        <section class="page" id="p2">
+            <h2 class="section-title">MESSAGE FOR YOU</h2>
+            <p class="emotive-text">"Gracias por ser parte de nuestra historia y brillar con nosotros en cada paso del camino."</p>
+            <div class="nav-btns">
+                <button class="back-btn" onclick="nextPage(1)">ATRÁS</button>
+                <button class="next-btn" onclick="nextPage(3)">CONTINUAR</button>
+            </div>
+        </section>
+
+        <section class="page" id="p3">
+            <h2 class="subtitle">STAR OF THE NIGHT</h2>
+            <h1 class="kid-name">[NOMBRE DEL NIÑO]</h1>
+            <div class="family-info">
+                <p><strong>PADRES:</strong> <br>Nombre Papá & Nombre Mamá</p>
+                <p><strong>PADRINOS:</strong> <br>Nombre Padrino & Nombre Madrina</p>
+            </div>
+            <div class="nav-btns">
+                <button class="back-btn" onclick="nextPage(2)">ATRÁS</button>
+                <button class="next-btn" onclick="nextPage(4)">DATOS MISA</button>
+            </div>
+        </section>
+
+        <section class="page" id="p4">
+            <h2 class="section-title">CEREMONIA</h2>
+            <div class="details-box">
+                <p>📍 Parroquia del Espíritu Santo</p>
+                <p>⏰ 12:00 PM</p>
+            </div>
+            <a href="https://maps.google.com" target="_blank" class="map-link">VER UBICACIÓN</a>
+            <div class="nav-btns">
+                <button class="back-btn" onclick="nextPage(3)">ATRÁS</button>
+                <button class="next-btn" onclick="nextPage(5)">RECEPCIÓN</button>
+            </div>
+        </section>
+
+        <section class="page" id="p5">
+            <h2 class="section-title">AFTER PARTY</h2>
+            <div class="details-box">
+                <p>📍 Salón de Eventos "K-Pop Hall"</p>
+                <p>⏰ 04:00 PM</p>
+            </div>
+            <a href="https://maps.google.com" target="_blank" class="map-link">VER UBICACIÓN</a>
+            <div class="nav-btns">
+                <button class="back-btn" onclick="nextPage(4)">ATRÁS</button>
+                <button class="next-btn" onclick="nextPage(6)">CONFIRMAR</button>
+            </div>
+        </section>
+
+        <section class="page" id="p6">
+            <h2 class="section-title">¿NOS ACOMPAÑAS?</h2>
+            <p class="emotive-text">Tu luz es esencial para completar nuestro equipo. ¡Te esperamos con ansias!</p>
+            
+            <div id="status-container">
+                <div class="initial-choice">
+                    <button class="confirm-choice" onclick="showForm('si')">¡ASISTIRÉ!</button>
+                    <button class="cancel-choice" onclick="showForm('no')">NO PODRÉ IR</button>
+                </div>
+
+                <div id="confirm-form" class="hidden">
+                    <label id="form-label"></label>
+                    <input type="text" id="guest-name" placeholder="Ej: Familia García López" required>
+                    <button class="final-submit" onclick="sendConfirmation()">ENVIAR RESPUESTA</button>
+                </div>
+            </div>
+
+            <div id="final-message" class="hidden">
+                <h3 id="thank-you-msg"></h3>
+            </div>
+
+            <div class="nav-btns">
+                <button class="back-btn" id="last-back" onclick="nextPage(5)">ATRÁS</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

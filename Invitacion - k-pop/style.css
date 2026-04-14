@@ -1,0 +1,89 @@
+:root {
+    --neon-pink: #ff00ff;
+    --neon-blue: #00ffff;
+    --dark-bg: #12002b;
+    --gold: #ffee00;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #2a0052 0%, #050010 100%);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.main-container {
+    width: 340px;
+    height: 550px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 3px solid var(--neon-blue);
+    border-radius: 20px;
+    box-shadow: 0 0 30px var(--neon-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.page.active { display: flex; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* Textos */
+.main-title { font-family: 'Permanent Marker', cursive; font-size: 2.5rem; text-shadow: 3px 3px var(--neon-pink); }
+.main-title span { color: var(--neon-blue); }
+.section-title { color: var(--neon-pink); text-transform: uppercase; letter-spacing: 2px; }
+.kid-name { color: var(--gold); font-size: 2rem; margin: 10px 0; }
+.emotive-text { font-style: italic; line-height: 1.5; color: #ddd; }
+
+/* Botones */
+button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50px;
+    border: none;
+    padding: 10px 20px;
+}
+
+.next-btn { background: var(--neon-pink); color: white; box-shadow: 0 0 15px var(--neon-pink); }
+.back-btn { background: transparent; color: white; border: 1px solid white; margin-right: 10px; }
+.map-link { color: var(--neon-blue); text-decoration: none; border-bottom: 1px solid var(--neon-blue); margin: 15px 0; font-weight: bold; }
+
+/* Formulario */
+.hidden { display: none; }
+#confirm-form { width: 100%; margin-top: 20px; }
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border: 1px solid var(--neon-blue);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.final-submit { background: var(--gold); color: black; width: 100%; }
+.confirm-choice { background: #28a745; color: white; margin-bottom: 10px; width: 100%; }
+.cancel-choice { background: #dc3545; color: white; width: 100%; }
+
+.logo-circle { font-size: 3rem; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); filter: drop-shadow(0 0 10px var(--neon-blue)); } }

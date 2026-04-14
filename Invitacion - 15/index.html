@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial - Mis 15</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --principal: #C1D781;
+            --oscuro: #5a6b35;
+            --blanco: #ffffff;
+            --fondo: #f4f7eb;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--fondo);
+            overflow-x: hidden;
+        }
+
+        /* --- ESTILOS DEL SOBRE --- */
+        #envelope-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--fondo);
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--oscuro);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Triángulo superior (solapa) */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--principal);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+        }
+
+        /* Cuerpo del sobre */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 110px solid var(--oscuro);
+            bottom: 0;
+        }
+
+        .envelope .text-click {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: var(--oscuro);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Animación de apertura */
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope.fade-out {
+            opacity: 0;
+            transform: scale(1.5);
+            transition: all 0.8s ease;
+        }
+
+        /* --- ESTILOS DE LA INVITACIÓN (OCULTA AL INICIO) --- */
+        #invitation-main {
+            display: none; /* Se activa con JS */
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .container {
+            max-width: 450px;
+            background: var(--blanco);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px;
+            border: 8px solid var(--principal);
+        }
+
+        header {
+            background-color: var(--principal);
+            padding: 40px 20px;
+            color: var(--oscuro);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.2rem; margin: 0; }
+
+        .content { padding: 40px 20px; }
+
+        .fecha { font-size: 1.4rem; font-weight: bold; color: var(--oscuro); margin-bottom: 20px; }
+
+        .countdown { display: flex; justify-content: center; gap: 10px; margin: 25px 0; }
+
+        .time-box {
+            background: var(--principal);
+            color: var(--oscuro);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 65px;
+        }
+
+        .time-box span { display: block; font-size: 1.2rem; font-weight: bold; }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--oscuro);
+            color: white;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .info-card { border-top: 1px solid #eee; margin-top: 25px; padding-top: 15px; }
+
+        footer { padding: 20px; font-size: 0.8rem; color: #888; }
+    </style>
+</head>
+<body>
+
+<div id="envelope-wrapper">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="text-click">TOCA PARA ABRIR</div>
+    </div>
+</div>
+
+<div id="invitation-main">
+    <div class="container">
+        <header>
+            <p>¡ESTÁS INVITADO A LOS!</p>
+            <h1>Mis 15 Años</h1>
+            <p style="letter-spacing: 3px; font-weight: bold;">CAMILA PÉREZ</p>
+        </header>
+
+        <div class="content">
+            <p>Hay momentos que se guardan en el corazón para siempre, y quiero que seas parte de este gran sueño.</p>
+            
+            <div class="fecha">Sábado, 25 de Octubre</div>
+
+            <div class="countdown" id="timer">
+                <div class="time-box"><span id="days">00</span>Días</div>
+                <div class="time-box"><span id="hours">00</span>Hrs</div>
+                <div class="time-box"><span id="mins">00</span>Min</div>
+            </div>
+
+            <div class="info-card">
+                <h3>📍 Recepción</h3>
+                <p>Salón de Eventos "La Arboleda"<br>Calle Principal #123</p>
+                <a href="#" class="btn" style="background-color: var(--principal); color: var(--oscuro);">Ver Ubicación</a>
+            </div>
+
+            <div class="info-card">
+                <h3>💬 Confirmación</h3>
+                <p>Es muy importante contar con tu presencia.</p>
+                <a href="https://wa.me/521234567890" class="btn">Confirmar Asistencia</a>
+            </div>
+        </div>
+
+        <footer>
+            Hecho con ❤️ para un día inolvidable
+        </footer>
+    </div>
+</div>
+
+<script>
+    // FUNCIÓN PARA ABRIR EL SOBRE
+    function openEnvelope() {
+        const env = document.getElementById('envelope');
+        const wrapper = document.getElementById('envelope-wrapper');
+        const main = document.getElementById('invitation-main');
+
+        // Inicia animación del sobre
+        env.classList.add('open');
+
+        // Espera a que termine la animación y hace el cambio
+        setTimeout(() => {
+            wrapper.style.opacity = '0';
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+                main.style.display = 'flex';
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                }, 50);
+            }, 800);
+        }, 800);
+    }
+
+    // LÓGICA DEL CONTADOR
+    const eventDate = new Date('2026-10-25T21:00:00').getTime();
+
+    setInterval(function() {
+        const now = new Date().getTime();
+        const diff = eventDate - now;
+
+        document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    }, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Cuento de Hadas - 3 Añitos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+    <div class="magic-background">
+        <div class="sparkle s1"></div>
+        <div class="sparkle s2"></div>
+        <div class="sparkle s3"></div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="main-card">
+            <header class="fade-in">
+                <span class="magic-dust">✨</span>
+                <p class="intro-text">Érase una vez una pequeña hada llamada...</p>
+                <h1 class="name">Emma Victoria</h1>
+                <p class="event-type">Presentación de 3 Años</p>
+            </header>
+
+            <div class="info-section">
+                <div class="info-box" id="date-card">
+                    <p class="label">CUÁNDO</p>
+                    <p class="val">Sábado 18 Oct</p>
+                    <p class="year">2026</p>
+                </div>
+                <div class="info-box" id="time-card">
+                    <p class="label">HORA</p>
+                    <p class="val">16:00</p>
+                    <p class="year">Horas</p>
+                </div>
+            </div>
+
+            <div class="location-container">
+                <p class="place">Jardín Encantado "Las Rosas"</p>
+                <a href="https://maps.google.com" target="_blank" class="map-btn">Ver Ubicación ✨</a>
+            </div>
+
+            <section class="rsvp-area">
+                <h2 class="script-font">Confirma tu asistencia</h2>
+                <form id="magic-form">
+                    <div class="input-group">
+                        <input type="text" id="guest_name" required>
+                        <label>Tu nombre de invitado</label>
+                    </div>
+                    
+                    <div class="select-wrapper">
+                        <select id="attendance" required>
+                            <option value="" disabled selected>¿Nos acompañas?</option>
+                            <option value="Si asistirá">Asistiré con alegría</option>
+                            <option value="No asistirá">Volaré desde lejos (No asisto)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="submit-btn">
+                        <span>Enviar Polvos Mágicos</span>
+                    </button>
+                </form>
+                <div id="response-msg" class="hidden"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
